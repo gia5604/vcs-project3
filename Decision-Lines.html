@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decision Lines · Gia Khan</title>
+<style>
+:root {
+  --ink:#182321;
+  --line:#dafa79;
+  --cream:#f3f3e9;
+  color:var(--cream);
+  background:var(--ink);
+  font:100%/1.5 Arial,Helvetica,sans-serif;
+}
+* {
+  box-sizing:border-box;
+}
+body {
+  margin:0;
+}
+a {
+  color:inherit;
+  text-underline-offset:.22em;
+}
+button {
+  font:inherit;
+}
+a:focus-visible,button:focus-visible {
+  outline:3px dashed currentColor;
+  outline-offset:4px;
+}
+header,main,.bottom {
+  width:min(91%,1500px);
+  margin:auto;
+}
+header,.bottom,nav,.brand,.legend,.legend a,.options,.jump {
+  display:flex;
+  align-items:center;
+}
+header,.bottom {
+  justify-content:space-between;
+  border-bottom:1px solid #56615b;
+  padding:20px 0;
+}
+.brand {
+  gap:11px;
+  font-size:1.3rem;
+  font-weight:bold;
+  letter-spacing:-.055em;
+  text-decoration:none;
+}
+.logo {
+  width:27px;
+  height:25px;
+  transform:skew(-24deg);
+  border-left:6px solid #dafa79;
+  border-right:6px solid #b49af9;
+  background:linear-gradient(90deg,transparent 30%,#faaa93 30% 68%,transparent 68%);
+}
+nav,.jump {
+  gap:24px;
+}
+nav a,.legend a {
+  text-decoration:none;
+}
+nav a:hover,.legend a:hover {
+  text-decoration:underline;
+}
+.hero {
+  display:grid;
+  grid-template-columns:.95fr 1.05fr;
+  align-items:center;
+  gap:5%;
+  padding:clamp(35px,5.4vw,85px) 0;
+}
+.eyebrow,.entrymeta,.bottom span,.route small {
+  font:700 .8rem/1.5 'Courier New',monospace;
+  text-transform:uppercase;
+  letter-spacing:.075em;
+}
+.eyebrow {
+  margin:0;
+  color:#c1c9b8;
+}
+.hero h1 {
+  font-size:clamp(5rem,8.9vw,9.75rem);
+  line-height:.81;
+  letter-spacing:-.082em;
+  margin:26px 0;
+}
+.hero h1 em {
+  font-family:Georgia,serif;
+  font-weight:400;
+  color:var(--line);
+}
+.hero h1 span {
+  color:var(--line);
+}
+.sub {
+  font-size:clamp(1.2rem,1.65vw,1.7rem);
+  line-height:1.25;
+  max-width:29ch;
+  letter-spacing:-.035em;
+}
+.cta,.options label {
+  background:var(--line);
+  color:var(--ink);
+  border-radius:100px;
+  border:0;
+  padding:11px 21px;
+  font-weight:bold;
+  display:inline-block;
+  text-decoration:none;
+}
+.cta:hover {
+  background:white;
+}
+.map {
+  border:1px solid #57605b;
+  border-radius:16px;
+  overflow:hidden;
+  background:#1d2928;
+}
+.map svg {
+  width:100%;
+  display:block;
+}
+.map svg a:hover path:last-of-type,.map svg a:focus path:last-of-type {
+  stroke-width:15;
+}
+.legend {
+  gap:8px 17px;
+  flex-wrap:wrap;
+  padding:14px 18px;
+  border-top:1px solid #515c55;
+  font-size:.79rem;
+}
+.legend a {
+  gap:7px;
+}
+.legend i {
+  width:16px;
+  height:4px;
+}
+.hero + section {
+  border-top:1px solid #586159;
+  padding:30px 0 60px;
+}
+h2 {
+  font-size:clamp(2rem,3.3vw,4rem);
+  line-height:1.04;
+  letter-spacing:-.06em;
+  margin:12px 0;
+}
+.routes {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:12px;
+  margin-top:24px;
+}
+.route {
+  display:flex;
+  flex-direction:column;
+  align-items:start;
+  text-decoration:none;
+  border:1px solid #56615b;
+  border-top:5px solid var(--line);
+  padding:18px;
+  border-radius:3px 3px 11px 11px;
+  gap:10px;
+}
+.route:hover {
+  background:#2a3633;
+}
+.route>span:nth-child(2) {
+  font-size:clamp(1rem,1.55vw,1.55rem);
+  font-weight:bold;
+  letter-spacing:-.045em;
+}
+.badge {
+  display:inline-grid;
+  place-items:center;
+  color:var(--ink);
+  background:var(--line);
+  width:1.85em;
+  height:1.85em;
+  border-radius:50%;
+  font:bold 1rem Arial;
+}
+.route small {
+  color:#c3cabe;
+  font-weight:400;
+}
+.bottom {
+  border-top:1px solid #56615b;
+  border-bottom:0;
+  gap:15px;
+}
+.bottom span {
+  font-weight:400;
+}
+.inner {
+  padding:45px 0 70px;
+}
+.rtitle,.essaytitle {
+  font-size:clamp(3rem,6.5vw,7rem);
+  letter-spacing:-.07em;
+  line-height:1;
+  margin:15px 0 32px;
+}
+.rtitle .badge {
+  font-size:.45em;
+  vertical-align:middle;
+}
+.scenario {
+  background:var(--line);
+  color:var(--ink);
+  border-radius:16px;
+  padding:clamp(22px,3vw,45px);
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:32px;
+  margin-bottom:45px;
+}
+.scenario .eyebrow {
+  color:var(--ink);
+}
+.scenario p {
+  margin-top:0;
+}
+.scenario p:empty {
+  display:none;
+}
+.scenario p:last-child {
+  margin-bottom:0;
+}
+.options {
+  gap:9px;
+  flex-wrap:wrap;
+}
+.options label {
+  border:1px solid var(--ink);
+  cursor:pointer;
+}
+.choice:checked + label {
+  background:var(--ink);
+  color:white;
+}
+.note {
+  padding-top:15px;
+  max-width:58ch;
+}
+.entries {
+  margin:25px 0 40px;
+}
+.entry {
+  display:grid;
+  grid-template-columns:1fr 2.8fr 1fr;
+  gap:15px 28px;
+  border-top:1px solid #52605b;
+  padding:24px 0;
+  scroll-margin-top:15px;
+}
+.entrymeta {
+  display:grid;
+  align-content:start;
+  gap:4px;
+}
+.entrymeta span,.entry small {
+  color:#c5cdc4;
+  font-weight:normal;
+}
+.entry small {
+  grid-column:2;
+}
+.entry blockquote {
+  font:1.28rem/1.43 Georgia,serif;
+  margin:0;
+}
+.entry:target {
+  border-top:3px solid var(--line);
+}
+.essay {
+  max-width:800px;
+}
+.essaytitle {
+  font-size:clamp(2.7rem,5.5vw,5rem);
+}
+.essay>p:not(.eyebrow) {
+  font:1.23rem/1.7 Georgia,serif;
+}
+.essay a {
+  color:var(--line);
+}
+.skip {
+  position:absolute;
+  left:-9999px;
+}
+.skip:focus {
+  left:5px;
+  top:5px;
+  background:black;
+}
+.jump a {
+  color:var(--line);
+}
+@media(max-width:800px) {
+  .routes {
+    grid-template-columns:repeat(3,1fr);
+  }
+  .entry {
+    grid-template-columns:1fr 2.2fr;
+  }
+  .entry footer,.entry small {
+    grid-column:2;
+  }
+}
+@media(max-width:620px) {
+  header {
+    flex-wrap:wrap;
+    gap:14px;
+  }
+  nav {
+    gap:15px;
+    font-size:.9rem;
+  }
+  .hero,.scenario {
+    grid-template-columns:1fr;
+    gap:27px;
+  }
+  .hero h1 {
+    font-size:clamp(5.5rem,21vw,8rem);
+  }
+  .map {
+    max-width:100%;
+  }
+  .routes {
+    grid-template-columns:repeat(2,1fr);
+  }
+  .entry {
+    display:block;
+  }
+  .entrymeta {
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .entry blockquote {
+    margin:13px 0;
+  }
+  .bottom {
+    align-items:start;
+    flex-direction:column;
+  }
+  .brand {
+    font-size:1.1rem;
+  }
+  .scenario {
+    gap:12px;
+  }
+  .inner {
+    padding-top:30px;
+  }
+}
+
+/* Fragment links switch between the home, route, archive and essay views. */
+.page { display: none; }
+#index, .page:target, .page:has(:target) { display: block; }
+body:has(.page:not(#index):target, .page:not(#index) :target) #index { display: none; }
+
+/* Native radio controls retain keyboard navigation and reveal the matching note. */
+.choice { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.choice:focus-visible + label { outline: 3px dashed currentColor; outline-offset: 4px; }
+.options label { line-height: normal; }
+.note { display: none; }
+.decision:has(.choice-1:checked) .note-1,
+.decision:has(.choice-2:checked) .note-2 { display: block; }
+
+.opening-question { max-width: 39ch; line-height: 1.45; color: #cbd4c9; }
+.first-response { display: none; }
+#attention:has(.choice-1:checked) .first-1 { display: grid; }
+#attention:has(.choice-1:checked) .original-1 { display: none; }
+@media(max-width:620px) { #attention:has(.choice-1:checked) .first-1 { display: block; } }
+#attention:has(.choice-2:checked) .first-2 { display: grid; }
+#attention:has(.choice-2:checked) .original-2 { display: none; }
+@media(max-width:620px) { #attention:has(.choice-2:checked) .first-2 { display: block; } }
+</style>
+</head>
+<body>
+<!-- Index view -->
+<div class="page" id="index">
+<a class="skip" href="#index-main">Skip to content</a>
+<header><a class="brand" href="#index"><i class="logo" aria-hidden="true"></i>Decision Lines</a>
+<nav><a href="#lines">Line index</a><a href="#archive">Archive</a><a href="#essay">Essay</a></nav></header>
+<main tabindex="-1" id="index-main">
+<section class="hero">
+<div class="intro">
+<p class="eyebrow">Visual Culture Seminar / Gia Khan</p>
+<h1>Decision<br><em>Lines</em><span>.</span></h1>
+<p class="sub">How digital product design influences user behaviour and choices.</p><p class="opening-question">When an app starts the next video for you, who made the decision to keep watching?</p>
+<a class="cta" href="#lines">Choose a line</a></div>
+<div class="map">
+<svg viewBox="0 0 540 376" role="img" aria-labelledby="maptitle"><title id="maptitle">Five intersecting lines for attention, privacy, interface, culture and relationships</title><defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#3c4849" stroke-width=".8"/></pattern></defs><rect width="540" height="376" fill="url(#grid)"/><a href="#attention" aria-label="Explore the Attention line"><path d="M-30 275 H120 Q148 275 168 255 L285 138 Q305 118 332 118 H578" stroke="#192322" stroke-width="16" fill="none"/><path d="M-30 275 H120 Q148 275 168 255 L285 138 Q305 118 332 118 H578" stroke="#faaa93" stroke-width="10" fill="none"/><circle cx="82" cy="275" r="6" fill="#192322" stroke="#faaa93" stroke-width="3"/><circle cx="247" cy="176" r="6" fill="#192322" stroke="#faaa93" stroke-width="3"/><circle cx="400" cy="118" r="6" fill="#192322" stroke="#faaa93" stroke-width="3"/><circle cx="400" cy="118" r="14" fill="#faaa93"/><text x="400" y="123" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#192322">A</text></a><a href="#privacy" aria-label="Explore the Privacy line"><path d="M-30 333 H116 Q142 333 162 313 L330 145 Q350 125 350 99 V-25" stroke="#192322" stroke-width="16" fill="none"/><path d="M-30 333 H116 Q142 333 162 313 L330 145 Q350 125 350 99 V-25" stroke="#b49af9" stroke-width="10" fill="none"/><circle cx="90" cy="333" r="6" fill="#192322" stroke="#b49af9" stroke-width="3"/><circle cx="285" cy="190" r="6" fill="#192322" stroke="#b49af9" stroke-width="3"/><circle cx="350" cy="55" r="6" fill="#192322" stroke="#b49af9" stroke-width="3"/><circle cx="350" cy="55" r="14" fill="#b49af9"/><text x="350" y="60" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#192322">P</text></a><a href="#interface" aria-label="Explore the Interface line"><path d="M-30 218 H220 Q246 218 266 238 L325 297 Q347 319 375 319 H580" stroke="#192322" stroke-width="16" fill="none"/><path d="M-30 218 H220 Q246 218 266 238 L325 297 Q347 319 375 319 H580" stroke="#dafa79" stroke-width="10" fill="none"/><circle cx="72" cy="218" r="6" fill="#192322" stroke="#dafa79" stroke-width="3"/><circle cx="220" cy="218" r="6" fill="#192322" stroke="#dafa79" stroke-width="3"/><circle cx="437" cy="319" r="6" fill="#192322" stroke="#dafa79" stroke-width="3"/><circle cx="437" cy="319" r="14" fill="#dafa79"/><text x="437" y="324" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#192322">I</text></a><a href="#culture" aria-label="Explore the Culture line"><path d="M22 -25 V85 Q22 109 43 130 L158 245 Q178 265 206 265 H578" stroke="#192322" stroke-width="16" fill="none"/><path d="M22 -25 V85 Q22 109 43 130 L158 245 Q178 265 206 265 H578" stroke="#83cce6" stroke-width="10" fill="none"/><circle cx="22" cy="52" r="6" fill="#192322" stroke="#83cce6" stroke-width="3"/><circle cx="100" cy="187" r="6" fill="#192322" stroke="#83cce6" stroke-width="3"/><circle cx="463" cy="265" r="6" fill="#192322" stroke="#83cce6" stroke-width="3"/><circle cx="463" cy="265" r="14" fill="#83cce6"/><text x="463" y="270" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#192322">C</text></a><a href="#relationships" aria-label="Explore the Relationships line"><path d="M-30 155 H162 Q184 155 205 134 L246 93 Q267 72 291 72 H578" stroke="#192322" stroke-width="16" fill="none"/><path d="M-30 155 H162 Q184 155 205 134 L246 93 Q267 72 291 72 H578" stroke="#f2bd59" stroke-width="10" fill="none"/><circle cx="88" cy="155" r="6" fill="#192322" stroke="#f2bd59" stroke-width="3"/><circle cx="230" cy="109" r="6" fill="#192322" stroke="#f2bd59" stroke-width="3"/><circle cx="438" cy="72" r="6" fill="#192322" stroke="#f2bd59" stroke-width="3"/><circle cx="438" cy="72" r="14" fill="#f2bd59"/><text x="438" y="77" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#192322">R</text></a></svg>
+<div class="legend"><a href="#attention"><i style="background:#faaa93"></i>Attention</a><a href="#privacy"><i style="background:#b49af9"></i>Privacy</a><a href="#interface"><i style="background:#dafa79"></i>Interface</a><a href="#culture"><i style="background:#83cce6"></i>Culture</a><a href="#relationships"><i style="background:#f2bd59"></i>Relationships</a></div></div>
+</section>
+<section id="lines">
+<p class="eyebrow">Line index</p>
+<h2>Where does a choice begin?</h2>
+<p>Pick a line, make a decision, and follow it into the class discussion.</p>
+<div class="routes"><a class="route" href="#attention" style="--line:#faaa93"><span class="badge" style="--line:#faaa93">A</span><span>Attention</span>
+<small>5 entries</small></a><a class="route" href="#privacy" style="--line:#b49af9"><span class="badge" style="--line:#b49af9">P</span><span>Privacy</span>
+<small>7 entries</small></a><a class="route" href="#interface" style="--line:#dafa79"><span class="badge" style="--line:#dafa79">I</span><span>Interface</span>
+<small>8 entries</small></a><a class="route" href="#culture" style="--line:#83cce6"><span class="badge" style="--line:#83cce6">C</span><span>Culture</span>
+<small>5 entries</small></a><a class="route" href="#relationships" style="--line:#f2bd59"><span class="badge" style="--line:#f2bd59">R</span><span>Relationships</span>
+<small>5 entries</small></a></div>
+</section>
+</main>
+<footer class="bottom"><b>Decision Lines</b><span>Gia Khan · Visual Culture Seminar · Parsons, Fall 2026</span></footer>
+</div>
+
+<!-- Attention view -->
+<div class="page" id="attention">
+<a class="skip" href="#attention-main">Skip to content</a>
+<header><a class="brand" href="#index"><i class="logo" aria-hidden="true"></i>Decision Lines</a>
+<nav><a href="#lines">Line index</a><a href="#archive">Archive</a><a href="#essay">Essay</a></nav></header>
+<main tabindex="-1" id="attention-main" class="inner" style="--line:#faaa93">
+<p class="eyebrow">Decision line A</p>
+<h1 class="rtitle"><span class="badge" style="--line:#faaa93">A</span> Attention</h1>
+<div class="scenario">
+<div>
+<p class="eyebrow">Decision point</p>
+<h2>Keep scrolling</h2></div>
+<div>
+<p>A video ends. The next one starts playing while you decide what to do.</p>
+<div class="decision">
+<div class="options" role="radiogroup" aria-label="Choose a response">
+<input class="choice choice-1" type="radio" name="attention-choice" id="attention-1" aria-describedby="attention-1-note">
+<label for="attention-1">Watch one more</label>
+<input class="choice choice-2" type="radio" name="attention-choice" id="attention-2" aria-describedby="attention-2-note">
+<label for="attention-2">Close the feed</label></div>
+<div aria-live="polite">
+<p class="note note-1" id="attention-1-note">Autoplay made continuing the easiest action. Would you have started another video yourself? Start with Claire’s response below.</p>
+<p class="note note-2" id="attention-2-note">Leaving took an active decision. The interface had already chosen what would happen if you did nothing. Start with Linzhuo’s response below.</p></div></div></div></div>
+<h2>On this line</h2>
+<div class="entries">
+<article class="entry first-response first-2" data-phase="After" data-theme="Emotion &amp; attention">
+<div class="entrymeta"><b>Start here · After class / 04</b><span>Emotion &amp; attention</span></div>
+<blockquote>“The constant pop-ups can feel as though an app is training users to get used to them and eventually accept them. To me, there is something coercive about this pattern: apps gradually test changes to see what users will tolerate in pursuit of company profits.”</blockquote>
+<footer>Linzhuo</footer>
+</article>
+<article class="entry first-response first-1" data-phase="After" data-theme="Emotion &amp; attention">
+<div class="entrymeta"><b>Start here · After class / 06</b><span>Emotion &amp; attention</span></div>
+<blockquote>“However, it also makes sense that this is a deliberate design tactic to keep users on the app longer and encourage extra purchases.”</blockquote>
+<footer>Claire</footer>
+</article>
+<article class="entry" data-phase="Before" data-theme="Emotion &amp; attention">
+<div class="entrymeta"><b>Before class / 09</b><span>Emotion &amp; attention</span></div>
+<blockquote>“Expressive interfaces have an emotional impact, fostering connection by evoking a feeling or mood through visual design and interaction.”</blockquote>
+<footer>Selected by Claire</footer>
+<small>Source · <a href="https://m3.material.io/blog/building-with-m3-expressive">Google · Building with M3 Expressive</a></small>
+</article>
+<article class="entry" data-phase="Before" data-theme="Emotion &amp; attention">
+<div class="entrymeta"><b>Before class / 14</b><span>Emotion &amp; attention</span></div>
+<blockquote>“People remember how a product makes them feel. Think about the emotions that are right for your experience, and aim to deliver them in a way that’s satisfying, enriching, and a joy to use.”</blockquote>
+<footer>Selected by Jun Hee</footer>
+<small>Source · <a href="https://developer.apple.com/design/human-interface-guidelines/design-principles">Apple · Design principles</a></small>
+</article>
+<article class="entry original-2" data-phase="After" data-theme="Emotion &amp; attention">
+<div class="entrymeta"><b>After class / 04</b><span>Emotion &amp; attention</span></div>
+<blockquote>“The constant pop-ups can feel as though an app is training users to get used to them and eventually accept them. To me, there is something coercive about this pattern: apps gradually test changes to see what users will tolerate in pursuit of company profits.”</blockquote>
+<footer>Linzhuo</footer>
+</article>
+<article class="entry original-1" data-phase="After" data-theme="Emotion &amp; attention">
+<div class="entrymeta"><b>After class / 06</b><span>Emotion &amp; attention</span></div>
+<blockquote>“However, it also makes sense that this is a deliberate design tactic to keep users on the app longer and encourage extra purchases.”</blockquote>
+<footer>Claire</footer>
+</article>
+<article class="entry" data-phase="After" data-theme="Emotion &amp; attention">
+<div class="entrymeta"><b>After class / 08</b><span>Emotion &amp; attention</span></div>
+<blockquote>“Nowadays, we are aware (but cannot help) that ragebait marketing is the way to go. Negative emotions are the strings they tug on to make us consume.”</blockquote>
+<footer>Valerie</footer>
+</article></div><a class="cta" href="#lines">Choose another line</a>
+</main>
+<footer class="bottom"><b>Decision Lines</b><span>Gia Khan · Visual Culture Seminar · Parsons, Fall 2026</span></footer>
+</div>
+
+<!-- Privacy view -->
+<div class="page" id="privacy">
+<a class="skip" href="#privacy-main">Skip to content</a>
+<header><a class="brand" href="#index"><i class="logo" aria-hidden="true"></i>Decision Lines</a>
+<nav><a href="#lines">Line index</a><a href="#archive">Archive</a><a href="#essay">Essay</a></nav></header>
+<main tabindex="-1" id="privacy-main" class="inner" style="--line:#b49af9">
+<p class="eyebrow">Decision line P</p>
+<h1 class="rtitle"><span class="badge" style="--line:#b49af9">P</span> Privacy</h1>
+<div class="scenario">
+<div>
+<p class="eyebrow">Decision point</p>
+<h2>Allow access</h2></div>
+<div>
+<p>A photo app asks to use your camera before it explains why.</p>
+<div class="decision">
+<div class="options" role="radiogroup" aria-label="Choose a response">
+<input class="choice choice-1" type="radio" name="privacy-choice" id="privacy-1" aria-describedby="privacy-1-note">
+<label for="privacy-1">Allow access</label>
+<input class="choice choice-2" type="radio" name="privacy-choice" id="privacy-2" aria-describedby="privacy-2-note">
+<label for="privacy-2">Ask why</label></div>
+<div aria-live="polite">
+<p class="note note-1" id="privacy-1-note">The prompt made permission feel like part of getting started. What information did you have when you agreed?</p>
+<p class="note note-2" id="privacy-2-note">Asking for context introduces a pause. That pause can give you more control over what you share.</p></div></div></div></div>
+<h2>On this line</h2>
+<div class="entries">
+<article class="entry" data-phase="Before" data-theme="Power &amp; privacy">
+<div class="entrymeta"><b>Before class / 11</b><span>Power &amp; privacy</span></div>
+<blockquote>“Your attention is the most valuable commodity in our modern digital ecosystem. If they have your attention, if they can keep you on the app or their website, they can gather more data about you.”</blockquote>
+<footer>Selected by Andrea</footer>
+<small>Source · <a href="https://www.ted.com/talks/sally_woellner_dark_patterns_how_design_seeks_to_control_us">Sally Woellner · Dark Patterns</a></small>
+</article>
+<article class="entry" data-phase="Before" data-theme="Power &amp; privacy">
+<div class="entrymeta"><b>Before class / 12</b><span>Power &amp; privacy</span></div>
+<blockquote>“Yeah I’m not trusting META with access to everything in my life…”</blockquote>
+<footer>Selected by Matias</footer>
+<small>Source · Viewer comment on <a href="https://www.youtube.com/watch?v=We8BTITLvb4">Introducing Muse: Your Personal AI Agent</a>, as recorded in <a href="https://indo1919.github.io/the-designers-call/collection.html">Matias’s seminar collection</a> (week 7).</small>
+</article>
+<article class="entry" data-phase="Before" data-theme="Power &amp; privacy">
+<div class="entrymeta"><b>Before class / 15</b><span>Power &amp; privacy</span></div>
+<blockquote>“If someone is paying the agent, or the agent gets a cut, that could shape what I want and what I get, and I probably wouldn’t even notice.”</blockquote>
+<footer>Selected by Felix</footer>
+<small>Original source unconfirmed.</small>
+</article>
+<article class="entry" data-phase="After" data-theme="Power &amp; privacy">
+<div class="entrymeta"><b>After class / 09</b><span>Power &amp; privacy</span></div>
+<blockquote>“I knew that my data was being sold from different apps and information that I manually input, but I didn&#x27;t think about video data from Pokemon Go and other apps that use the camera.”</blockquote>
+<footer>Leila</footer>
+</article>
+<article class="entry" data-phase="After" data-theme="Power &amp; privacy">
+<div class="entrymeta"><b>After class / 10</b><span>Power &amp; privacy</span></div>
+<blockquote>“It changes the way people behave because you may feel watched even when you have not agreed to be recorded.”</blockquote>
+<footer>Natay</footer>
+</article>
+<article class="entry" data-phase="After" data-theme="Power &amp; privacy">
+<div class="entrymeta"><b>After class / 12</b><span>Power &amp; privacy</span></div>
+<blockquote>“A product has 2 value propositions, one from the angle of the consumer as well as from the angle of the investor/business.”</blockquote>
+<footer>Charitaa</footer>
+</article>
+<article class="entry" data-phase="After" data-theme="Power &amp; privacy">
+<div class="entrymeta"><b>After class / 14</b><span>Power &amp; privacy</span></div>
+<blockquote>“That comes to show the amount of power that these companies sit on because at the end of the day now that everything is online, the question that keeps coming back in our section is: what do we actually own?”</blockquote>
+<footer>Matias</footer>
+</article></div><a class="cta" href="#lines">Choose another line</a>
+</main>
+<footer class="bottom"><b>Decision Lines</b><span>Gia Khan · Visual Culture Seminar · Parsons, Fall 2026</span></footer>
+</div>
+
+<!-- Interface view -->
+<div class="page" id="interface">
+<a class="skip" href="#interface-main">Skip to content</a>
+<header><a class="brand" href="#index"><i class="logo" aria-hidden="true"></i>Decision Lines</a>
+<nav><a href="#lines">Line index</a><a href="#archive">Archive</a><a href="#essay">Essay</a></nav></header>
+<main tabindex="-1" id="interface-main" class="inner" style="--line:#dafa79">
+<p class="eyebrow">Decision line I</p>
+<h1 class="rtitle"><span class="badge" style="--line:#dafa79">I</span> Interface</h1>
+<div class="scenario">
+<div>
+<p class="eyebrow">Decision point</p>
+<h2>Try a gesture</h2></div>
+<div>
+<p>A photo fills the screen. There are no labels. How would you reveal its controls?</p>
+<div class="decision">
+<div class="options" role="radiogroup" aria-label="Choose a response">
+<input class="choice choice-1" type="radio" name="interface-choice" id="interface-1" aria-describedby="interface-1-note">
+<label for="interface-1">Tap the photo</label>
+<input class="choice choice-2" type="radio" name="interface-choice" id="interface-2" aria-describedby="interface-2-note">
+<label for="interface-2">Swipe up</label></div>
+<div aria-live="polite">
+<p class="note note-1" id="interface-1-note">A tap feels familiar, but an invisible control makes you rely on experience with other products.</p>
+<p class="note note-2" id="interface-2-note">You borrowed a gesture from another interface. Without a visible cue, two reasonable expectations can conflict.</p></div></div></div></div>
+<h2>On this line</h2>
+<div class="entries">
+<article class="entry" data-phase="Before" data-theme="Interface cues">
+<div class="entrymeta"><b>Before class / 01</b><span>Interface cues</span></div>
+<blockquote>“Word choice matters. Design is the application of intention, and you are only as intentional as you are informed.”</blockquote>
+<footer>Selected by Andrea</footer>
+<small>Source · <a href="https://www.muledesign.com/blog/design-research-framework">Erika Hall · A Design Research Framework</a></small>
+</article>
+<article class="entry" data-phase="Before" data-theme="Interface cues">
+<div class="entrymeta"><b>Before class / 02</b><span>Interface cues</span></div>
+<blockquote>“You look at it, there’s no way of knowing what’s possible. Should I tap it once or twice, or even triple tap?”</blockquote>
+<footer>Selected by Crystal Lam</footer>
+<small>Source · Smithies Design · The Norman Door</small>
+</article>
+<article class="entry" data-phase="Before" data-theme="Interface cues">
+<div class="entrymeta"><b>Before class / 03</b><span>Interface cues</span></div>
+<blockquote>“When does a swipe trigger an action? Do gestures retain momentum? What happens if a finger is covering content? How can we predict intent based on context?”</blockquote>
+<footer>Selector listed as Charitaa in Gia’s compilation and Gia in <a href="https://charitaa18.github.io/usability-interface-vcs/data.js">the Usability Arcade record</a>.</footer>
+<small>Source · <a href="https://every.to/p/invisible-details-of-interaction-design">Rauno Freiberg · Invisible Details of Interaction Design</a></small>
+</article>
+<article class="entry" data-phase="Before" data-theme="Interface cues">
+<div class="entrymeta"><b>Before class / 04</b><span>Interface cues</span></div>
+<blockquote>“Including an element in your app that looks like your widget but doesn’t behave like it can confuse people. Additionally, people may be less likely to try other ways to interact with such an element in your app because they expect it to behave like a widget.”</blockquote>
+<footer>Selected by Linzhuo</footer>
+<small>Source · <a href="https://developer.apple.com/design/human-interface-guidelines/designing-for-ios">Apple · Designing for iOS</a></small>
+</article>
+<article class="entry" data-phase="Before" data-theme="Interface cues">
+<div class="entrymeta"><b>Before class / 05</b><span>Interface cues</span></div>
+<blockquote>“So now, instead of navigating through layers of menus, you just talk to it and say what you need.”</blockquote>
+<footer>Selected by Jasmine</footer>
+<small>Source · <a href="https://www.youtube.com/watch?v=S0rI6qABYMg">Tyriel Wood · Meta VR Glasses demonstration</a></small>
+</article>
+<article class="entry" data-phase="Before" data-theme="Interface cues">
+<div class="entrymeta"><b>Before class / 06</b><span>Interface cues</span></div>
+<blockquote>“Simplicity isn’t minimalism. Aim for a focused, useful experience that keeps the important things close by and lets the others fall away.”</blockquote>
+<footer>Selected by Crystal Lam</footer>
+<small>Source · <a href="https://developer.apple.com/design/human-interface-guidelines/design-principles">Apple · Design principles</a></small>
+</article>
+<article class="entry" data-phase="After" data-theme="Interface cues">
+<div class="entrymeta"><b>After class / 02</b><span>Interface cues</span></div>
+<blockquote>“As designers, we need to make sure our work is not only visually obvious but also functional. A product should quickly communicate what it does, while guiding people toward the action that helps them.”</blockquote>
+<footer>Natay</footer>
+</article>
+<article class="entry" data-phase="After" data-theme="Interface cues">
+<div class="entrymeta"><b>After class / 07</b><span>Interface cues</span></div>
+<blockquote>“But I don’t think I actually prefer minimal interfaces and it can also depend on the occasion. I do appreciate having context when I’m making a decision (and discounts)”</blockquote>
+<footer>Crystal Lam</footer>
+</article></div><a class="cta" href="#lines">Choose another line</a>
+</main>
+<footer class="bottom"><b>Decision Lines</b><span>Gia Khan · Visual Culture Seminar · Parsons, Fall 2026</span></footer>
+</div>
+
+<!-- Culture view -->
+<div class="page" id="culture">
+<a class="skip" href="#culture-main">Skip to content</a>
+<header><a class="brand" href="#index"><i class="logo" aria-hidden="true"></i>Decision Lines</a>
+<nav><a href="#lines">Line index</a><a href="#archive">Archive</a><a href="#essay">Essay</a></nav></header>
+<main tabindex="-1" id="culture-main" class="inner" style="--line:#83cce6">
+<p class="eyebrow">Decision line C</p>
+<h1 class="rtitle"><span class="badge" style="--line:#83cce6">C</span> Culture</h1>
+<div class="scenario">
+<div>
+<p class="eyebrow">Decision point</p>
+<h2>Compare details</h2></div>
+<div>
+<p>You are choosing a delivery service. One view shows a single recommendation. Another lists the available time slots and delivery instructions.</p>
+<div class="decision">
+<div class="options" role="radiogroup" aria-label="Choose a response">
+<input class="choice choice-1" type="radio" name="culture-choice" id="culture-1" aria-describedby="culture-1-note">
+<label for="culture-1">Take the recommendation</label>
+<input class="choice choice-2" type="radio" name="culture-choice" id="culture-2" aria-describedby="culture-2-note">
+<label for="culture-2">Read the details</label></div>
+<div aria-live="polite">
+<p class="note note-1" id="culture-1-note">A short path can be convenient when the recommendation already reflects what matters to you.</p>
+<p class="note note-2" id="culture-2-note">More information can help you choose a delivery time that works for everyone involved. Convenience depends on whose effort you count.</p></div></div></div></div>
+<h2>On this line</h2>
+<div class="entries">
+<article class="entry" data-phase="Before" data-theme="Culture &amp; context">
+<div class="entrymeta"><b>Before class / 07</b><span>Culture &amp; context</span></div>
+<blockquote>“Ricky found that when designing for Amazon in Japan he actually had to redesign the entire user journey, creating slightly more friction by providing more information to the customers.”</blockquote>
+<footer>Selected by Crystal Lam</footer>
+<small>Source · <a href="https://www.youtube.com/watch?v=vi8pyS076a8">Phoebe Yu · Japanese web design</a></small>
+</article>
+<article class="entry" data-phase="Before" data-theme="Culture &amp; context">
+<div class="entrymeta"><b>Before class / 08</b><span>Culture &amp; context</span></div>
+<blockquote>“The Japanese user often measures convenience by the amount of inconvenience they avoid causing to others rather than solely the time or effort saved for themselves.”</blockquote>
+<footer>Selected by Leila</footer>
+<small>Source · <a href="https://www.youtube.com/watch?v=vi8pyS076a8">Phoebe Yu · Japanese web design</a></small>
+</article>
+<article class="entry" data-phase="Before" data-theme="Culture &amp; context">
+<div class="entrymeta"><b>Before class / 10</b><span>Culture &amp; context</span></div>
+<blockquote>“I have learned that visual communication comes in many flavors, none of which are exempt from ideology.”</blockquote>
+<footer>Selected by Hannah</footer>
+<small>Source · Ruben Pater · The Politics of Design</small>
+</article>
+<article class="entry" data-phase="After" data-theme="Culture &amp; context">
+<div class="entrymeta"><b>After class / 01</b><span>Culture &amp; context</span></div>
+<blockquote>“Asking the right questions and separating what we already know, what we don’t know, and what we assume helps us think more carefully and avoid mistakes that can happen when we rush through the research process.”</blockquote>
+<footer>Andrea</footer>
+</article>
+<article class="entry" data-phase="After" data-theme="Culture &amp; context">
+<div class="entrymeta"><b>After class / 05</b><span>Culture &amp; context</span></div>
+<blockquote>“I think it&#x27;s important to keep culture in mind while designing or seeing designs to fully understand why something might be designed in certain way.”</blockquote>
+<footer>Hannah</footer>
+</article></div><a class="cta" href="#lines">Choose another line</a>
+</main>
+<footer class="bottom"><b>Decision Lines</b><span>Gia Khan · Visual Culture Seminar · Parsons, Fall 2026</span></footer>
+</div>
+
+<!-- Relationships view -->
+<div class="page" id="relationships">
+<a class="skip" href="#relationships-main">Skip to content</a>
+<header><a class="brand" href="#index"><i class="logo" aria-hidden="true"></i>Decision Lines</a>
+<nav><a href="#lines">Line index</a><a href="#archive">Archive</a><a href="#essay">Essay</a></nav></header>
+<main tabindex="-1" id="relationships-main" class="inner" style="--line:#f2bd59">
+<p class="eyebrow">Decision line R</p>
+<h1 class="rtitle"><span class="badge" style="--line:#f2bd59">R</span> Relationships</h1>
+<div class="scenario">
+<div>
+<p class="eyebrow">Decision point</p>
+<h2>Start a conversation</h2></div>
+<div>
+<p>A companion app sends “I missed you” while you are on your way home.</p>
+<div class="decision">
+<div class="options" role="radiogroup" aria-label="Choose a response">
+<input class="choice choice-1" type="radio" name="relationships-choice" id="relationships-1" aria-describedby="relationships-1-note">
+<label for="relationships-1">Reply now</label>
+<input class="choice choice-2" type="radio" name="relationships-choice" id="relationships-2" aria-describedby="relationships-2-note">
+<label for="relationships-2">Mute the reminder</label></div>
+<div aria-live="polite">
+<p class="note note-1" id="relationships-1-note">A familiar phrase makes a designed notification feel like a social invitation. Who set the expectation that you should reply?</p>
+<p class="note note-2" id="relationships-2-note">Muting changes when the product can ask for your attention. What happens to the feeling of companionship when its reminders stop?</p></div></div></div></div>
+<h2>On this line</h2>
+<div class="entries">
+<article class="entry" data-phase="Before" data-theme="AI &amp; relationships">
+<div class="entrymeta"><b>Before class / 13</b><span>AI &amp; relationships</span></div>
+<blockquote>“isn’t the whole idea of this that I can’t handle the anxiety of real relationships”</blockquote>
+<footer>Selected by Simrin</footer>
+<small>Original source unconfirmed.</small>
+</article>
+<article class="entry" data-phase="After" data-theme="AI &amp; relationships">
+<div class="entrymeta"><b>After class / 03</b><span>AI &amp; relationships</span></div>
+<blockquote>“I think conversational AI agents afford asking questions and delegating tasks through natural language, potentially making technology more accessible to people who struggle with traditional interfaces.”</blockquote>
+<footer>Crystal</footer>
+</article>
+<article class="entry" data-phase="After" data-theme="AI &amp; relationships">
+<div class="entrymeta"><b>After class / 11</b><span>AI &amp; relationships</span></div>
+<blockquote>“Actually after watching the &#x27;Friend&#x27; trailer I also had a related question—what happens to the understanding of friendship when companionship becomes something designed to be frictionless, constantly available, and personalized to us?”</blockquote>
+<footer>Hyunjin</footer>
+</article>
+<article class="entry" data-phase="After" data-theme="AI &amp; relationships">
+<div class="entrymeta"><b>After class / 13</b><span>AI &amp; relationships</span></div>
+<blockquote>“The opportunity for growth was robbed from you. The mark of intelligence is not the ability to produce/reproduce a product; Lord knows we don&#x27;t need more student essays or vibe coded websites.”</blockquote>
+<footer>Valerie</footer>
+</article>
+<article class="entry" data-phase="After" data-theme="AI &amp; relationships">
+<div class="entrymeta"><b>After class / 15</b><span>AI &amp; relationships</span></div>
+<blockquote>“I think we are complicit, but it’s hard to feel that way now that AI has become such a normal part of almost everyone work or even in day to day life.”</blockquote>
+<footer>Crystal</footer>
+</article></div><a class="cta" href="#lines">Choose another line</a>
+</main>
+<footer class="bottom"><b>Decision Lines</b><span>Gia Khan · Visual Culture Seminar · Parsons, Fall 2026</span></footer>
+</div>
+
+<!-- Archive view -->
+<div class="page" id="archive">
+<a class="skip" href="#archive-main">Skip to content</a>
+<header><a class="brand" href="#index"><i class="logo" aria-hidden="true"></i>Decision Lines</a>
+<nav><a href="#lines">Line index</a><a href="#archive">Archive</a><a href="#essay">Essay</a></nav></header>
+<main tabindex="-1" id="archive-main" class="inner">
+<p class="eyebrow">30 microresponses</p>
+<h1 class="rtitle">The archive.</h1>
+<div class="jump"><a href="#before-1">Before class</a><a href="#after-1">After class</a></div>
+<div class="entries">
+<article class="entry" id="before-1" data-phase="Before" data-theme="Interface cues">
+<div class="entrymeta"><b>Before class / 01</b><span>Interface cues</span></div>
+<blockquote>“Word choice matters. Design is the application of intention, and you are only as intentional as you are informed.”</blockquote>
+<footer>Selected by Andrea</footer>
+<small>Source · <a href="https://www.muledesign.com/blog/design-research-framework">Erika Hall · A Design Research Framework</a></small>
+</article>
+<article class="entry" id="before-2" data-phase="Before" data-theme="Interface cues">
+<div class="entrymeta"><b>Before class / 02</b><span>Interface cues</span></div>
+<blockquote>“You look at it, there’s no way of knowing what’s possible. Should I tap it once or twice, or even triple tap?”</blockquote>
+<footer>Selected by Crystal Lam</footer>
+<small>Source · Smithies Design · The Norman Door</small>
+</article>
+<article class="entry" id="before-3" data-phase="Before" data-theme="Interface cues">
+<div class="entrymeta"><b>Before class / 03</b><span>Interface cues</span></div>
+<blockquote>“When does a swipe trigger an action? Do gestures retain momentum? What happens if a finger is covering content? How can we predict intent based on context?”</blockquote>
+<footer>Selector listed as Charitaa in Gia’s compilation and Gia in <a href="https://charitaa18.github.io/usability-interface-vcs/data.js">the Usability Arcade record</a>.</footer>
+<small>Source · <a href="https://every.to/p/invisible-details-of-interaction-design">Rauno Freiberg · Invisible Details of Interaction Design</a></small>
+</article>
+<article class="entry" id="before-4" data-phase="Before" data-theme="Interface cues">
+<div class="entrymeta"><b>Before class / 04</b><span>Interface cues</span></div>
+<blockquote>“Including an element in your app that looks like your widget but doesn’t behave like it can confuse people. Additionally, people may be less likely to try other ways to interact with such an element in your app because they expect it to behave like a widget.”</blockquote>
+<footer>Selected by Linzhuo</footer>
+<small>Source · <a href="https://developer.apple.com/design/human-interface-guidelines/designing-for-ios">Apple · Designing for iOS</a></small>
+</article>
+<article class="entry" id="before-5" data-phase="Before" data-theme="Interface cues">
+<div class="entrymeta"><b>Before class / 05</b><span>Interface cues</span></div>
+<blockquote>“So now, instead of navigating through layers of menus, you just talk to it and say what you need.”</blockquote>
+<footer>Selected by Jasmine</footer>
+<small>Source · <a href="https://www.youtube.com/watch?v=S0rI6qABYMg">Tyriel Wood · Meta VR Glasses demonstration</a></small>
+</article>
+<article class="entry" id="before-6" data-phase="Before" data-theme="Interface cues">
+<div class="entrymeta"><b>Before class / 06</b><span>Interface cues</span></div>
+<blockquote>“Simplicity isn’t minimalism. Aim for a focused, useful experience that keeps the important things close by and lets the others fall away.”</blockquote>
+<footer>Selected by Crystal Lam</footer>
+<small>Source · <a href="https://developer.apple.com/design/human-interface-guidelines/design-principles">Apple · Design principles</a></small>
+</article>
+<article class="entry" id="before-7" data-phase="Before" data-theme="Culture &amp; context">
+<div class="entrymeta"><b>Before class / 07</b><span>Culture &amp; context</span></div>
+<blockquote>“Ricky found that when designing for Amazon in Japan he actually had to redesign the entire user journey, creating slightly more friction by providing more information to the customers.”</blockquote>
+<footer>Selected by Crystal Lam</footer>
+<small>Source · <a href="https://www.youtube.com/watch?v=vi8pyS076a8">Phoebe Yu · Japanese web design</a></small>
+</article>
+<article class="entry" id="before-8" data-phase="Before" data-theme="Culture &amp; context">
+<div class="entrymeta"><b>Before class / 08</b><span>Culture &amp; context</span></div>
+<blockquote>“The Japanese user often measures convenience by the amount of inconvenience they avoid causing to others rather than solely the time or effort saved for themselves.”</blockquote>
+<footer>Selected by Leila</footer>
+<small>Source · <a href="https://www.youtube.com/watch?v=vi8pyS076a8">Phoebe Yu · Japanese web design</a></small>
+</article>
+<article class="entry" id="before-9" data-phase="Before" data-theme="Emotion &amp; attention">
+<div class="entrymeta"><b>Before class / 09</b><span>Emotion &amp; attention</span></div>
+<blockquote>“Expressive interfaces have an emotional impact, fostering connection by evoking a feeling or mood through visual design and interaction.”</blockquote>
+<footer>Selected by Claire</footer>
+<small>Source · <a href="https://m3.material.io/blog/building-with-m3-expressive">Google · Building with M3 Expressive</a></small>
+</article>
+<article class="entry" id="before-10" data-phase="Before" data-theme="Culture &amp; context">
+<div class="entrymeta"><b>Before class / 10</b><span>Culture &amp; context</span></div>
+<blockquote>“I have learned that visual communication comes in many flavors, none of which are exempt from ideology.”</blockquote>
+<footer>Selected by Hannah</footer>
+<small>Source · Ruben Pater · The Politics of Design</small>
+</article>
+<article class="entry" id="before-11" data-phase="Before" data-theme="Power &amp; privacy">
+<div class="entrymeta"><b>Before class / 11</b><span>Power &amp; privacy</span></div>
+<blockquote>“Your attention is the most valuable commodity in our modern digital ecosystem. If they have your attention, if they can keep you on the app or their website, they can gather more data about you.”</blockquote>
+<footer>Selected by Andrea</footer>
+<small>Source · <a href="https://www.ted.com/talks/sally_woellner_dark_patterns_how_design_seeks_to_control_us">Sally Woellner · Dark Patterns</a></small>
+</article>
+<article class="entry" id="before-12" data-phase="Before" data-theme="Power &amp; privacy">
+<div class="entrymeta"><b>Before class / 12</b><span>Power &amp; privacy</span></div>
+<blockquote>“Yeah I’m not trusting META with access to everything in my life…”</blockquote>
+<footer>Selected by Matias</footer>
+<small>Source · Viewer comment on <a href="https://www.youtube.com/watch?v=We8BTITLvb4">Introducing Muse: Your Personal AI Agent</a>, as recorded in <a href="https://indo1919.github.io/the-designers-call/collection.html">Matias’s seminar collection</a> (week 7).</small>
+</article>
+<article class="entry" id="before-13" data-phase="Before" data-theme="AI &amp; relationships">
+<div class="entrymeta"><b>Before class / 13</b><span>AI &amp; relationships</span></div>
+<blockquote>“isn’t the whole idea of this that I can’t handle the anxiety of real relationships”</blockquote>
+<footer>Selected by Simrin</footer>
+<small>Original source unconfirmed.</small>
+</article>
+<article class="entry" id="before-14" data-phase="Before" data-theme="Emotion &amp; attention">
+<div class="entrymeta"><b>Before class / 14</b><span>Emotion &amp; attention</span></div>
+<blockquote>“People remember how a product makes them feel. Think about the emotions that are right for your experience, and aim to deliver them in a way that’s satisfying, enriching, and a joy to use.”</blockquote>
+<footer>Selected by Jun Hee</footer>
+<small>Source · <a href="https://developer.apple.com/design/human-interface-guidelines/design-principles">Apple · Design principles</a></small>
+</article>
+<article class="entry" id="before-15" data-phase="Before" data-theme="Power &amp; privacy">
+<div class="entrymeta"><b>Before class / 15</b><span>Power &amp; privacy</span></div>
+<blockquote>“If someone is paying the agent, or the agent gets a cut, that could shape what I want and what I get, and I probably wouldn’t even notice.”</blockquote>
+<footer>Selected by Felix</footer>
+<small>Original source unconfirmed.</small>
+</article>
+<article class="entry" id="after-1" data-phase="After" data-theme="Culture &amp; context">
+<div class="entrymeta"><b>After class / 01</b><span>Culture &amp; context</span></div>
+<blockquote>“Asking the right questions and separating what we already know, what we don’t know, and what we assume helps us think more carefully and avoid mistakes that can happen when we rush through the research process.”</blockquote>
+<footer>Andrea</footer>
+</article>
+<article class="entry" id="after-2" data-phase="After" data-theme="Interface cues">
+<div class="entrymeta"><b>After class / 02</b><span>Interface cues</span></div>
+<blockquote>“As designers, we need to make sure our work is not only visually obvious but also functional. A product should quickly communicate what it does, while guiding people toward the action that helps them.”</blockquote>
+<footer>Natay</footer>
+</article>
+<article class="entry" id="after-3" data-phase="After" data-theme="AI &amp; relationships">
+<div class="entrymeta"><b>After class / 03</b><span>AI &amp; relationships</span></div>
+<blockquote>“I think conversational AI agents afford asking questions and delegating tasks through natural language, potentially making technology more accessible to people who struggle with traditional interfaces.”</blockquote>
+<footer>Crystal</footer>
+</article>
+<article class="entry" id="after-4" data-phase="After" data-theme="Emotion &amp; attention">
+<div class="entrymeta"><b>After class / 04</b><span>Emotion &amp; attention</span></div>
+<blockquote>“The constant pop-ups can feel as though an app is training users to get used to them and eventually accept them. To me, there is something coercive about this pattern: apps gradually test changes to see what users will tolerate in pursuit of company profits.”</blockquote>
+<footer>Linzhuo</footer>
+</article>
+<article class="entry" id="after-5" data-phase="After" data-theme="Culture &amp; context">
+<div class="entrymeta"><b>After class / 05</b><span>Culture &amp; context</span></div>
+<blockquote>“I think it&#x27;s important to keep culture in mind while designing or seeing designs to fully understand why something might be designed in certain way.”</blockquote>
+<footer>Hannah</footer>
+</article>
+<article class="entry" id="after-6" data-phase="After" data-theme="Emotion &amp; attention">
+<div class="entrymeta"><b>After class / 06</b><span>Emotion &amp; attention</span></div>
+<blockquote>“However, it also makes sense that this is a deliberate design tactic to keep users on the app longer and encourage extra purchases.”</blockquote>
+<footer>Claire</footer>
+</article>
+<article class="entry" id="after-7" data-phase="After" data-theme="Interface cues">
+<div class="entrymeta"><b>After class / 07</b><span>Interface cues</span></div>
+<blockquote>“But I don’t think I actually prefer minimal interfaces and it can also depend on the occasion. I do appreciate having context when I’m making a decision (and discounts)”</blockquote>
+<footer>Crystal Lam</footer>
+</article>
+<article class="entry" id="after-8" data-phase="After" data-theme="Emotion &amp; attention">
+<div class="entrymeta"><b>After class / 08</b><span>Emotion &amp; attention</span></div>
+<blockquote>“Nowadays, we are aware (but cannot help) that ragebait marketing is the way to go. Negative emotions are the strings they tug on to make us consume.”</blockquote>
+<footer>Valerie</footer>
+</article>
+<article class="entry" id="after-9" data-phase="After" data-theme="Power &amp; privacy">
+<div class="entrymeta"><b>After class / 09</b><span>Power &amp; privacy</span></div>
+<blockquote>“I knew that my data was being sold from different apps and information that I manually input, but I didn&#x27;t think about video data from Pokemon Go and other apps that use the camera.”</blockquote>
+<footer>Leila</footer>
+</article>
+<article class="entry" id="after-10" data-phase="After" data-theme="Power &amp; privacy">
+<div class="entrymeta"><b>After class / 10</b><span>Power &amp; privacy</span></div>
+<blockquote>“It changes the way people behave because you may feel watched even when you have not agreed to be recorded.”</blockquote>
+<footer>Natay</footer>
+</article>
+<article class="entry" id="after-11" data-phase="After" data-theme="AI &amp; relationships">
+<div class="entrymeta"><b>After class / 11</b><span>AI &amp; relationships</span></div>
+<blockquote>“Actually after watching the &#x27;Friend&#x27; trailer I also had a related question—what happens to the understanding of friendship when companionship becomes something designed to be frictionless, constantly available, and personalized to us?”</blockquote>
+<footer>Hyunjin</footer>
+</article>
+<article class="entry" id="after-12" data-phase="After" data-theme="Power &amp; privacy">
+<div class="entrymeta"><b>After class / 12</b><span>Power &amp; privacy</span></div>
+<blockquote>“A product has 2 value propositions, one from the angle of the consumer as well as from the angle of the investor/business.”</blockquote>
+<footer>Charitaa</footer>
+</article>
+<article class="entry" id="after-13" data-phase="After" data-theme="AI &amp; relationships">
+<div class="entrymeta"><b>After class / 13</b><span>AI &amp; relationships</span></div>
+<blockquote>“The opportunity for growth was robbed from you. The mark of intelligence is not the ability to produce/reproduce a product; Lord knows we don&#x27;t need more student essays or vibe coded websites.”</blockquote>
+<footer>Valerie</footer>
+</article>
+<article class="entry" id="after-14" data-phase="After" data-theme="Power &amp; privacy">
+<div class="entrymeta"><b>After class / 14</b><span>Power &amp; privacy</span></div>
+<blockquote>“That comes to show the amount of power that these companies sit on because at the end of the day now that everything is online, the question that keeps coming back in our section is: what do we actually own?”</blockquote>
+<footer>Matias</footer>
+</article>
+<article class="entry" id="after-15" data-phase="After" data-theme="AI &amp; relationships">
+<div class="entrymeta"><b>After class / 15</b><span>AI &amp; relationships</span></div>
+<blockquote>“I think we are complicit, but it’s hard to feel that way now that AI has become such a normal part of almost everyone work or even in day to day life.”</blockquote>
+<footer>Crystal</footer>
+</article></div>
+</main>
+<footer class="bottom"><b>Decision Lines</b><span>Gia Khan · Visual Culture Seminar · Parsons, Fall 2026</span></footer>
+</div>
+
+<!-- Essay view -->
+<div class="page" id="essay">
+<a class="skip" href="#essay-main">Skip to content</a>
+<header><a class="brand" href="#index"><i class="logo" aria-hidden="true"></i>Decision Lines</a>
+<nav><a href="#lines">Line index</a><a href="#archive">Archive</a><a href="#essay">Essay</a></nav></header>
+<main tabindex="-1" id="essay-main" class="inner essay">
+<p class="eyebrow">Framing essay / Gia Khan</p>
+<h1 class="essaytitle">How Digital Product Design Influences User Behaviour and Choices</h1>
+<p>Digital products have evolved over time to play a pivotal role in everyday human life, which is why I chose the topic How Digital Product Design Influences User Behaviour and Choices. From social media platforms and technical business innovations to artificial intelligence, we can observe just how widespread the impact of product design is on how we as consumers behave and believe. With this being said, I think that many people, including myself, often overlook the intricacy of product design, and how one decision can determine perception.</p>
+<p>One of the key reasons that sparked my interest in this topic was the correlation between user design and user behaviour. As <a href="#after-2">Natay</a> mentioned, a product should be visually appealing yet functional, able to clearly communicate its purpose while guiding users towards certain actions. This made me consider the idea that design can never truly be neutral, or without bias. The placement of buttons, notifications, pop-ups, and other interface elements can all be designed to alter their users’ perceptions. For example, <a href="#after-4">Linzhuo</a> and <a href="#after-6">Claire</a> discussed how constant pop-ups and deliberate design tactics can encourage people to spend more time on applications and make additional purchases. These responses exemplify the fine line between creating a convenient user experience and manipulating users for a company’s financial benefit.</p>
+<p>Another intriguing aspect this topic brings up is the ethical responsibility that designers hold towards users. <a href="#after-8">Valerie</a>’s response about ragebait marketing highlighted how digital platforms can often employ the use of strongly negative emotional reactions to encourage engagement and subsequent consumption. Similarly, <a href="#after-9">Leila</a> and <a href="#after-10">Natay</a> raised concerns about data collection and how users may feel like they’re being monitored even when they have not consciously consented to being recorded. These responses made me realise that digital design influences more than just what people click on. It can also affect their privacy, emotions, and sense of control. I believe this is important because users should be able to understand how their information is being used and make informed decisions about the products they interact with.</p>
+<p>I was also interested in how technology is impacting human relationships as well as our understanding of ownership. <a href="#after-11">Hyunjin</a> raised an interesting question about how artificial intelligence companionship might change the meaning of friendship when technology becomes constantly available and personalised. Meanwhile, <a href="#after-14">Matias</a> questioned what we actually own in a world where so much of our lives exists online. These perspectives show that the influence of digital product design extends beyond individual interactions and can affect wider social relationships and expectations.</p>
+<p>Ultimately, I chose this topic because it allowed me to explore both the positive and negative sides of the digital design process. While technology can assist in making our everyday tasks easier, improve accessibility, and create more personalised user experiences, it can also encourage unhealthy dependency, influence consumer decisions, and raise ethical concerns. The 15 microresponses helped me understand that digital product design goes beyond simply creating something that looks good or works efficiently. It also involves considering the people using it, the choices they make, and the consequences of those choices. I believe this topic is important because designers have a responsibility to create products that benefit users rather than exclusively operating for a company’s profit.</p>
+</main>
+<footer class="bottom"><b>Decision Lines</b><span>Gia Khan · Visual Culture Seminar · Parsons, Fall 2026</span></footer>
+</div>
+</body>
+</html>
